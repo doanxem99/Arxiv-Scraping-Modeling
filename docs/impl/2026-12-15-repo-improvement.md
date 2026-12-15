@@ -35,6 +35,8 @@ Interfaces follow `docs/superpowers/plans/2026-12-15-repo-improvement-roadmap.md
 - PR 1 merged: scraper modules restored from `main_500.ipynb`; key read from environment; notebooks removed; `uv` setup and CI added. Tests: 2 passed.
 - PR 2 implemented: `cleaning.py` uses `bibtexparser` with 500-entry default cap and per-paper validation report; `labels.py` resolves manual labels across ID formats and reports missing keys/references; `dataset.py` writes deterministic manual-positive plus hard-negative tables. Tests: 10 passed.
 - Review decisions: kept `title_original` brace-preserving while cleaned fields are normalized; rejected papers remove stale `cleaned_data.json` to avoid reuse.
+- PR 3 implemented: 7 features in fixed order, train-only TF-IDF, full per-key candidate ranking, deterministic paper-level splits, MRR@5/Recall@1/Recall@5 with bootstrap CI, TF-IDF baseline versus Gradient Boosting reranker, artifact saving. Tests: 22 passed.
+- Review decisions: split only resolved manually labeled papers so every evaluation split has queries; added negative ratio cap of 2.0x positives; failed loudly with `ValueError` when TF-IDF training has no usable shared terms or training lacks a class.
 
 ## Accepted Risks / Shortcut Limits
 
