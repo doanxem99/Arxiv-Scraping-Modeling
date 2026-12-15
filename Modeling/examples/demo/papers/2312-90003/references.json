@@ -1,0 +1,23 @@
+{
+  "2001-10003": {
+    "paper_title": "Neural Retrieval Paper 3 unique231290003 Alpha",
+    "authors": [
+      "Alice Smith 3"
+    ],
+    "submission_date": "2023-01-01"
+  },
+  "2002-10003": {
+    "paper_title": "Graph Matching Study 3 Topic3 Beta",
+    "authors": [
+      "Bob Lee 3"
+    ],
+    "submission_date": "2023-01-01"
+  },
+  "2003-10003": {
+    "paper_title": "Unrelated Background Work 3 Gamma Share",
+    "authors": [
+      "Carol Brown 3"
+    ],
+    "submission_date": "2023-01-01"
+  }
+}

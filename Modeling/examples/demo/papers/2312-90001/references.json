@@ -1,0 +1,23 @@
+{
+  "2001-10001": {
+    "paper_title": "Neural Retrieval Paper 1 unique231290001 Alpha",
+    "authors": [
+      "Alice Smith 1"
+    ],
+    "submission_date": "2021-01-01"
+  },
+  "2002-10001": {
+    "paper_title": "Graph Matching Study 1 Topic1 Beta",
+    "authors": [
+      "Bob Lee 1"
+    ],
+    "submission_date": "2021-01-01"
+  },
+  "2003-10001": {
+    "paper_title": "Unrelated Background Work 1 Gamma Share",
+    "authors": [
+      "Carol Brown 1"
+    ],
+    "submission_date": "2021-01-01"
+  }
+}

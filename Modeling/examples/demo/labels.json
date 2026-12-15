@@ -1,0 +1,126 @@
+{
+  "manual_labels": [
+    {
+      "paper_id": "2312-90000",
+      "bibtex_key": "matchA0",
+      "arxiv_id": "2001.10000"
+    },
+    {
+      "paper_id": "2312-90000",
+      "bibtex_key": "matchB0",
+      "arxiv_id": "2002-10000"
+    },
+    {
+      "paper_id": "2312-90001",
+      "bibtex_key": "matchA1",
+      "arxiv_id": "2001-10001"
+    },
+    {
+      "paper_id": "2312-90001",
+      "bibtex_key": "matchB1",
+      "arxiv_id": "2002-10001"
+    },
+    {
+      "paper_id": "2312-90002",
+      "bibtex_key": "matchA2",
+      "arxiv_id": "2001.10002"
+    },
+    {
+      "paper_id": "2312-90002",
+      "bibtex_key": "matchB2",
+      "arxiv_id": "2002-10002"
+    },
+    {
+      "paper_id": "2312-90003",
+      "bibtex_key": "matchA3",
+      "arxiv_id": "2001-10003"
+    },
+    {
+      "paper_id": "2312-90003",
+      "bibtex_key": "matchB3",
+      "arxiv_id": "2002-10003"
+    },
+    {
+      "paper_id": "2312-90004",
+      "bibtex_key": "matchA4",
+      "arxiv_id": "2001.10004"
+    },
+    {
+      "paper_id": "2312-90004",
+      "bibtex_key": "matchB4",
+      "arxiv_id": "2002-10004"
+    },
+    {
+      "paper_id": "2312-90005",
+      "bibtex_key": "matchA5",
+      "arxiv_id": "2001-10005"
+    },
+    {
+      "paper_id": "2312-90005",
+      "bibtex_key": "matchB5",
+      "arxiv_id": "2002-10005"
+    },
+    {
+      "paper_id": "2312-90006",
+      "bibtex_key": "matchA6",
+      "arxiv_id": "2001.10006"
+    },
+    {
+      "paper_id": "2312-90006",
+      "bibtex_key": "matchB6",
+      "arxiv_id": "2002-10006"
+    },
+    {
+      "paper_id": "2312-90007",
+      "bibtex_key": "matchA7",
+      "arxiv_id": "2001-10007"
+    },
+    {
+      "paper_id": "2312-90007",
+      "bibtex_key": "matchB7",
+      "arxiv_id": "2002-10007"
+    }
+  ],
+  "automatic_labels": [
+    {
+      "paper_id": "2312-90000",
+      "bibtex_key": "unlabeled0",
+      "arxiv_id": "2003-10000"
+    },
+    {
+      "paper_id": "2312-90001",
+      "bibtex_key": "unlabeled1",
+      "arxiv_id": "2003-10001"
+    },
+    {
+      "paper_id": "2312-90002",
+      "bibtex_key": "unlabeled2",
+      "arxiv_id": "2003-10002"
+    },
+    {
+      "paper_id": "2312-90003",
+      "bibtex_key": "unlabeled3",
+      "arxiv_id": "2003-10003"
+    },
+    {
+      "paper_id": "2312-90004",
+      "bibtex_key": "unlabeled4",
+      "arxiv_id": "2003-10004"
+    },
+    {
+      "paper_id": "2312-90005",
+      "bibtex_key": "unlabeled5",
+      "arxiv_id": "2003-10005"
+    },
+    {
+      "paper_id": "2312-90006",
+      "bibtex_key": "unlabeled6",
+      "arxiv_id": "2003-10006"
+    },
+    {
+      "paper_id": "2312-90007",
+      "bibtex_key": "unlabeled7",
+      "arxiv_id": "2003-10007"
+    }
+  ]
+}
