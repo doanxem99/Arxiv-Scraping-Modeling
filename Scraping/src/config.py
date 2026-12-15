@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 # Project paths
@@ -54,4 +55,4 @@ DELETE_TEMP_AFTER_COPY = True
 
 # Semantic Scholar fields
 SEMANTIC_SCHOLAR_FIELDS = "references,references.title,references.authors,references.year,references.paperId,references.externalIds"
-SEMANTIC_KEY_API = "FkKyqq5p9R96KizMlPWBwa0YtPjCvyq24ddno82O"
+SEMANTIC_SCHOLAR_API_KEY = os.getenv("SEMANTIC_SCHOLAR_API_KEY", "")
