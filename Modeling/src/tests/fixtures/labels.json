@@ -1,0 +1,39 @@
+{
+  "manual_labels": [
+    {
+      "paper_id": "demo-2312-99999",
+      "bibtex_key": "smith2020demo",
+      "arxiv_id": "1801-08186",
+      "confidence": "manual"
+    },
+    {
+      "paper_id": "demo-2312-99999",
+      "bibtex_key": "lee2021graph",
+      "arxiv_id": "2103.00020",
+      "confidence": "manual"
+    },
+    {
+      "paper_id": "demo-2312-99999",
+      "bibtex_key": "missingkey",
+      "arxiv_id": "2103-00020"
+    },
+    {
+      "paper_id": "demo-2312-99999",
+      "bibtex_key": "lee2021graph",
+      "arxiv_id": "9999.99999"
+    },
+    {
+      "paper_id": "no-such-paper",
+      "bibtex_key": "x",
+      "arxiv_id": "1801-08186"
+    }
+  ],
+  "automatic_labels": [
+    {
+      "paper_id": "demo-2312-99999",
+      "bibtex_key": "smith2020demo",
+      "arxiv_id": "1801.08186",
+      "confidence": "automatic"
+    }
+  ]
+}
