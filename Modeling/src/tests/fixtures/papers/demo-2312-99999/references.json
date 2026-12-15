@@ -1,0 +1,20 @@
+{
+  "1801-08186": {
+    "paper_title": "A Nested Title About Retrieval",
+    "authors": ["Alice Smith", "Bob Doe"],
+    "submission_date": "2020-01-01",
+    "semantic_scholar_id": "s1"
+  },
+  "2103-00020": {
+    "paper_title": "Graph Methods for Citation Matching",
+    "authors": ["Carol Lee"],
+    "submission_date": "2021-01-01",
+    "semantic_scholar_id": "s2"
+  },
+  "2304-02051": {
+    "paper_title": "Unrelated Work on Something Else",
+    "authors": ["Dan Brown"],
+    "submission_date": "2023-01-01",
+    "semantic_scholar_id": "s3"
+  }
+}

@@ -30,6 +30,12 @@ Interfaces follow `docs/superpowers/plans/2026-12-15-repo-improvement-roadmap.md
 - `uv run python -m arxiv_matcher --help` exits 0.
 - Each PR branch pushed, PR opened with `gh`, CI green, squash-merged, branch deleted.
 
+## Progress
+
+- PR 1 merged: scraper modules restored from `main_500.ipynb`; key read from environment; notebooks removed; `uv` setup and CI added. Tests: 2 passed.
+- PR 2 implemented: `cleaning.py` uses `bibtexparser` with 500-entry default cap and per-paper validation report; `labels.py` resolves manual labels across ID formats and reports missing keys/references; `dataset.py` writes deterministic manual-positive plus hard-negative tables. Tests: 10 passed.
+- Review decisions: kept `title_original` brace-preserving while cleaned fields are normalized; rejected papers remove stale `cleaned_data.json` to avoid reuse.
+
 ## Accepted Risks / Shortcut Limits
 
 - Git history still contains the exposed key; owner must revoke it. Removing it from the current tree does not invalidate the leaked credential.
