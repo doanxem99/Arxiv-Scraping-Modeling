@@ -148,6 +148,11 @@ def parse_bibtex_file(path: Path, max_entries: int = 500) -> list[dict[str, Any]
     if not path.is_file():
         raise DataValidationError(f"BibTeX file not found: {path}")
     text = path.read_text(encoding="utf-8", errors="ignore")
+    declared_entries = len(re.findall(r"(?m)^\s*@[A-Za-z]+\s*[{(]", text))
+    if declared_entries > max_entries:
+        raise DataValidationError(
+            f"{path.name} has {declared_entries} entries, which exceeds the limit of {max_entries}"
+        )
     entries = _load_bibtex_entries(text)
     if not entries:
         raise DataValidationError(f"No BibTeX entries found in {path.name}")
