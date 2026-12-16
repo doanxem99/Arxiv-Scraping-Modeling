@@ -10,19 +10,23 @@ Run from the repository root:
 uv sync --extra dev
 ```
 
-Set the Semantic Scholar API key in the environment. `.env.example` lists the variable name; it is not loaded automatically.
+An API key is optional. By default `REFERENCE_SOURCE=auto` uses Semantic Scholar when `SEMANTIC_SCHOLAR_API_KEY` is set, and otherwise uses OpenAlex. It also falls back to OpenAlex if Semantic Scholar rejects the key, rate-limits the request, or returns no references.
 
-PowerShell:
+Force no-key mode:
 
-```powershell
-$env:SEMANTIC_SCHOLAR_API_KEY = "your-key"
+```bash
+export REFERENCE_SOURCE=openalex
+export OPENALEX_MAILTO="you@example.com"
 ```
 
-Bash or zsh:
+Use Semantic Scholar with a key:
 
 ```bash
 export SEMANTIC_SCHOLAR_API_KEY="your-key"
+export REFERENCE_SOURCE=semantic_scholar
 ```
+
+`.env.example` lists the variable names; it is not loaded automatically.
 
 ## Run
 
@@ -37,6 +41,7 @@ Edit `Scraping/src/config.py` to set arXiv ID ranges (`ARXIV_ID_RANGES`), API de
 - `src/main.py`: pipeline entry point.
 - `src/config.py`: paths and scraping settings.
 - `src/lib/`: restored scraper modules (`source_identifier`, `source_downloader`, `reference_extractor`, `paper_organizer`, `statistics_tracker`, `metadata_updater`).
+- `reference_extractor.py`: Semantic Scholar plus OpenAlex no-key fallback; OpenAlex keeps only references that have arXiv IDs.
 - `src/data/`: scraped data and checkpoints (mostly generated and ignored by git).
 
 ## Notes

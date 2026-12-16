@@ -21,18 +21,22 @@ uv run python -m arxiv_matcher --help
 
 ## Environment Variables
 
-The scraper reads its Semantic Scholar API key from the environment. `.env.example` lists the variable name; it is not loaded automatically.
+The scraper does not require an API key. `.env.example` lists the variables; it is not loaded automatically.
 
-PowerShell:
-
-```powershell
-$env:SEMANTIC_SCHOLAR_API_KEY = "your-key"
-```
+By default `REFERENCE_SOURCE=auto` uses OpenAlex when no Semantic Scholar key is set, and falls back from Semantic Scholar to OpenAlex when the key is rejected, rate-limited, or returns no references. Set `REFERENCE_SOURCE=openalex` to force no-key mode. Optionally set `OPENALEX_MAILTO` to your contact email for OpenAlex requests.
 
 Bash or zsh:
 
 ```bash
+export REFERENCE_SOURCE=openalex
+export OPENALEX_MAILTO="you@example.com"
+```
+
+If you have a Semantic Scholar key, keep the default auto mode:
+
+```bash
 export SEMANTIC_SCHOLAR_API_KEY="your-key"
+export REFERENCE_SOURCE=auto
 ```
 
 Security note: an earlier commit contained a hardcoded API key. It was removed from the current tree and the notebooks that contained it were deleted. The old key must be revoked by the repository owner, and old git history still contains it.
@@ -106,6 +110,7 @@ CI runs the same command on every pull request. Tests use synthetic fixtures and
 
 - No scraped corpus, trained model, or verified model-quality metric is committed. Previous README metrics came from an invalid evaluation and must not be reused.
 - Notebooks under `Modeling/src/` are historical and contain old machine-specific paths and outputs.
+- OpenAlex only keeps references with arXiv IDs, so coverage is smaller than Semantic Scholar for non-arXiv references.
 - The scraper's live API behavior and download edge cases are not integration-tested.
 - Default parsing cap is 500 BibTeX entries per paper; raise `--max-entries` only for trusted data.
 - The old exposed API key still exists in git history and must be rotated.

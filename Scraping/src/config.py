@@ -53,6 +53,12 @@ DELETE_TEMP_AFTER_COPY = True
 
 
 
+# Reference source settings
+REFERENCE_SOURCE = os.getenv("REFERENCE_SOURCE", "auto").strip().lower()
+OPENALEX_API_BASE = "https://api.openalex.org"
+OPENALEX_MAILTO = os.getenv("OPENALEX_MAILTO", "")
+OPENALEX_BATCH_SIZE = 50
+
 # Semantic Scholar fields
 SEMANTIC_SCHOLAR_FIELDS = "references,references.title,references.authors,references.year,references.paperId,references.externalIds"
 SEMANTIC_SCHOLAR_API_KEY = os.getenv("SEMANTIC_SCHOLAR_API_KEY", "")
