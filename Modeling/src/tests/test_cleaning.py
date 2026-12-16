@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+import arxiv_matcher.cleaning as cleaning_module
 from arxiv_matcher.cleaning import (
     DataValidationError,
     build_clean_dataset,
@@ -62,6 +63,22 @@ def test_parse_bibtex_tolerates_undefined_string_macro(tmp_path):
     assert len(entries) == 1
     assert entries[0]["original_key"] == "icml2020"
     assert entries[0]["title_original"] == "A Paper About Macros"
+
+
+def test_parse_bibtex_rejects_oversized_file_before_parsing(tmp_path, monkeypatch):
+    path = tmp_path / "huge.bib"
+    path.write_text(
+        "\n".join(f"@article{{k{i}, title = {{Title {i}}}}}" for i in range(3)),
+        encoding="utf-8",
+    )
+
+    def fail_parser(_):
+        raise AssertionError("bibtexparser should not run for oversized files")
+
+    monkeypatch.setattr(cleaning_module, "_load_bibtex_entries", fail_parser)
+
+    with pytest.raises(DataValidationError, match="exceeds"):
+        parse_bibtex_file(path, max_entries=2)
 
 
 def test_parse_bibtex_rejects_missing_title(tmp_path):
