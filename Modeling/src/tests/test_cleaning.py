@@ -50,6 +50,20 @@ def test_parse_bibtex_rejects_too_many_entries(tmp_path):
         parse_bibtex_file(path, max_entries=2)
 
 
+def test_parse_bibtex_tolerates_undefined_string_macro(tmp_path):
+    path = tmp_path / "macros.bib"
+    path.write_text(
+        "@inproceedings{icml2020, title = {A Paper About Macros}, booktitle = icml, year = {2020}}",
+        encoding="utf-8",
+    )
+
+    entries = parse_bibtex_file(path)
+
+    assert len(entries) == 1
+    assert entries[0]["original_key"] == "icml2020"
+    assert entries[0]["title_original"] == "A Paper About Macros"
+
+
 def test_parse_bibtex_rejects_missing_title(tmp_path):
     path = tmp_path / "bad.bib"
     path.write_text("@article{nokey, author = {Nobody}, year = {2020}}", encoding="utf-8")
