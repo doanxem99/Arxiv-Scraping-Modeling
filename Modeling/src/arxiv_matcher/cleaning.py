@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 import bibtexparser
+from bibtexparser.bibdatabase import UndefinedString
 from bibtexparser.bparser import BibTexParser
 
 STOP_WORDS = frozenset(
@@ -89,12 +90,36 @@ def extract_year(value: Any) -> int | None:
     return int(match.group(0)) if match else None
 
 
+def _field_text(value: Any) -> str:
+    if isinstance(value, str):
+        return value.strip()
+    expr = getattr(value, "expr", None)
+    if expr is not None:
+        parts = []
+        for item in expr:
+            name = getattr(item, "name", None)
+            parts.append(str(name) if name is not None else str(item))
+        return " ".join(parts).strip()
+    return str(value).strip()
+
+
 def _field_map(entry: dict[str, Any]) -> dict[str, str]:
     return {
-        str(key).lower(): str(value).strip()
+        str(key).lower(): _field_text(value)
         for key, value in entry.items()
         if key not in {"ID", "ENTRYTYPE"} and value is not None
     }
+
+
+def _load_bibtex_entries(text: str) -> list[dict[str, Any]]:
+    parser = BibTexParser(common_strings=True)
+    parser.ignore_nonstandard_types = False
+    try:
+        return bibtexparser.loads(text, parser=parser).entries
+    except UndefinedString:
+        fallback = BibTexParser(common_strings=True, interpolate_strings=False)
+        fallback.ignore_nonstandard_types = False
+        return bibtexparser.loads(text, parser=fallback).entries
 
 
 def clean_bibtex_entry(key: str, entry_type: str, fields: dict[str, str]) -> dict[str, Any]:
@@ -123,10 +148,7 @@ def parse_bibtex_file(path: Path, max_entries: int = 500) -> list[dict[str, Any]
     if not path.is_file():
         raise DataValidationError(f"BibTeX file not found: {path}")
     text = path.read_text(encoding="utf-8", errors="ignore")
-    parser = BibTexParser(common_strings=True)
-    parser.ignore_nonstandard_types = False
-    database = bibtexparser.loads(text, parser=parser)
-    entries = database.entries
+    entries = _load_bibtex_entries(text)
     if not entries:
         raise DataValidationError(f"No BibTeX entries found in {path.name}")
     if len(entries) > max_entries:
